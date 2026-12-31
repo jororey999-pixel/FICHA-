@@ -1,0 +1,98 @@
+<!doctype html><html lang="fr"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FICHA</title>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--papier:#eeede9;--mine:#33343a;--verre:rgba(255,255,255,.5);--trame:rgba(50,52,60,.3);--c:#3f78c9}
+@media(prefers-color-scheme:dark){:root{--papier:#1d1f24;--mine:#e4e3de;--verre:rgba(255,255,255,.07);--trame:rgba(230,230,225,.25);--c:#79a9ee}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 14px;color:var(--mine);font:16px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif;
+background:radial-gradient(circle at 18% 22%,#7fb0ee55,transparent 40%),radial-gradient(circle at 82% 78%,#e8a5c055,transparent 42%),repeating-linear-gradient(0deg,transparent 0 31px,#8881 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#8881 31px 32px),var(--papier)}
+h1,h2,.main,#msg{font-family:"Patrick Hand","Segoe Print",cursive}
+.croquis{border:1px solid var(--trame);border-radius:14px;position:relative}
+.verre{background:var(--verre);backdrop-filter:blur(18px) saturate(160%);border-radius:16px;box-shadow:0 18px 40px #0003}
+main{width:100%;max-width:700px;display:grid;grid-template-columns:170px 1fr;animation:pose .7s cubic-bezier(.2,.9,.3,1.3) both}
+nav{padding:20px 12px;border-right:1.5px solid var(--trame)}
+nav span,nav button{display:block;width:100%;text-align:left;padding:8px 10px;margin-bottom:6px;border-radius:9px}
+nav span{background:repeating-linear-gradient(-45deg,transparent 0 4px,var(--trame) 4px 5px)}
+section{padding:22px 24px;min-width:0}
+h1{margin:0;font-size:2.3rem;line-height:1.1;font-weight:400}
+section>p{margin:4px 0 18px}
+input,select,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{width:100%;padding:12px;cursor:text}select{cursor:pointer}option{background:Canvas;color:CanvasText}
+.champ{margin-bottom:14px;border-radius:14px}
+.main{font-size:1.35rem;width:100%;padding:9px}
+#go{background:repeating-linear-gradient(-52deg,color-mix(in srgb,var(--c) 42%,transparent) 0 5px,color-mix(in srgb,var(--c) 22%,transparent) 5px 8px);border-radius:16px}
+button{transition:transform .2s}button:hover:not(:disabled){transform:rotate(-1.2deg) scale(1.03)}button:active{transform:scale(.97)}
+button:disabled,select:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2.5px dashed var(--c);outline-offset:3px}
+#vu{height:18px;margin:28px 0 12px;border-radius:14px}
+#coul{height:100%;width:0;border-radius:12px;transition:width .8s ease;
+background:repeating-linear-gradient(62deg,var(--c) 0 3px,color-mix(in srgb,var(--c) 45%,transparent) 3px 5px,transparent 5px 6px,var(--c) 6px 10px,transparent 10px 11px)}
+#stylo{position:absolute;left:0;bottom:6px;font-size:1.7rem;transform:translateX(-4px);transition:left .8s ease;opacity:0}
+.actif #stylo{opacity:1;animation:colorie .28s ease-in-out infinite alternate}
+#msg{margin:0;font-size:1.15rem;overflow-wrap:anywhere}a{color:var(--c)}
+#dock{display:flex;gap:8px;padding:10px 14px;animation:pose .7s .2s cubic-bezier(.2,.9,.3,1.3) both}
+#dock button{width:58px;height:58px;font-family:"Patrick Hand",cursive;font-size:1.05rem;border-radius:14px}
+#dock button:hover{transform:translateY(-9px) scale(1.15)}
+#dock button[aria-pressed=true]{background:repeating-linear-gradient(-45deg,transparent 0 4px,color-mix(in srgb,var(--c) 55%,transparent) 4px 7px);transform:translateY(-5px)}
+@keyframes pose{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@keyframes colorie{from{transform:translate(-12px,-7px) rotate(-9deg)}to{transform:translate(2px,9px) rotate(7deg)}}
+@media(max-width:560px){main{grid-template-columns:1fr}nav{display:flex;gap:8px;padding:10px;border-right:0;border-bottom:1.5px solid var(--trame)}#dock{gap:4px;padding:8px}#dock button{width:52px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main class="verre croquis">
+<nav>
+<span aria-current="page">⬇️ Télécharger</span>
+<button id="dos">📁 Mes fichiers</button>
+</nav>
+<section>
+<h1>FICHA</h1>
+<p>Vidéos YouTube et TikTok sans filigrane, en vidéo ou en audio.</p>
+<div class="champ croquis"><input id="url" type="url" placeholder="🔒 Colle le lien ici" aria-label="Lien de la vidéo"></div>
+<div class="champ croquis"><select id="q" aria-label="Qualité vidéo"><option value="1080">Vidéo en 1080p</option><option value="720">Vidéo en 720p</option><option value="max">Vidéo en qualité maximale</option></select></div>
+<div class="croquis"><button id="go" class="main">Télécharger</button></div>
+<div id="vu" class="croquis" aria-hidden="true"><div id="coul"></div><span id="stylo">✏️</span></div>
+<p id="msg" role="status">Prêt.</p>
+</section>
+</main>
+<div id="dock" class="verre croquis" role="group" aria-label="Format">
+<button data-f="video" aria-pressed="true">MP4</button><button data-f="wav" aria-pressed="false">WAV</button><button data-f="flac" aria-pressed="false">FLAC</button><button data-f="mp3" aria-pressed="false">MP3</button><button data-f="m4a" aria-pressed="false">M4A</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let format="video";
+const choix=document.querySelectorAll("#dock button");
+choix.forEach(b=>b.onclick=()=>{
+  format=b.dataset.f;
+  choix.forEach(x=>x.setAttribute("aria-pressed",x===b));
+  $("q").disabled=format!=="video";
+});
+const niveau=p=>{$("coul").style.width=p+"%";$("stylo").style.left=p+"%"};
+const travail=actif=>{$("go").disabled=actif;$("vu").classList.toggle("actif",actif)};
+const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+const fin=m=>{travail(false);if(m)$("msg").textContent=m};
+$("go").onclick=async()=>{
+  travail(true);niveau(0);$("msg").textContent="Analyse du lien…";
+  try{
+    const res=await post("/lancer",{url:$("url").value,format,qualite:$("q").value});
+    const r=await res.json().catch(()=>({erreur:"Erreur serveur ("+res.status+")."}));
+    if(r.erreur)return fin(r.erreur);
+    suivre(r.id);
+  }catch{fin("Le serveur ne répond pas. Relance lancer.bat.")}
+};
+async function suivre(id){
+  try{
+    const t=await (await fetch("/etat/"+id)).json();
+    if(t.etat==="erreur")return fin("Échec : "+t.erreur);
+    if(t.etat==="fini"){
+      niveau(100);fin();
+      const a=document.createElement("a");a.href="/fichier/"+encodeURIComponent(t.fichier);a.textContent=t.fichier;
+      $("msg").replaceChildren("Terminé : ",a);return;
+    }
+    niveau(t.pct);$("msg").textContent=t.etat==="conversion"?"Conversion…":"Téléchargement : "+t.pct+" %";
+    setTimeout(()=>suivre(id),700);
+  }catch{fin("Connexion perdue avec le serveur.")}
+}
+$("dos").onclick=()=>post("/ouvrir",{}).catch(()=>{});
+</script>
