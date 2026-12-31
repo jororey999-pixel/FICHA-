@@ -14,6 +14,7 @@ h1,h2,.main,#msg{font-family:"Patrick Hand","Segoe Print",cursive}
 main{width:100%;max-width:700px;display:grid;grid-template-columns:170px 1fr;animation:pose .7s cubic-bezier(.2,.9,.3,1.3) both}
 nav{padding:20px 12px;border-right:1.5px solid var(--trame)}
 nav span,nav button{display:block;width:100%;text-align:left;padding:8px 10px;margin-bottom:6px;border-radius:9px}
+nav button[hidden]{display:none}
 nav span{background:repeating-linear-gradient(-45deg,transparent 0 4px,var(--trame) 4px 5px)}
 section{padding:22px 24px;min-width:0}
 h1{margin:0;font-size:2.3rem;line-height:1.1;font-weight:400}
@@ -68,9 +69,12 @@ choix.forEach(b=>b.onclick=()=>{
   choix.forEach(x=>x.setAttribute("aria-pressed",x===b));
   $("q").disabled=format!=="video";
 });
+const API_BASE=(window.FICHA_API||"").replace(/\/$/,"");
+const local=["localhost","127.0.0.1"].includes(location.hostname);
+if(!local)$("dos").hidden=true;
 const niveau=p=>{$("coul").style.width=p+"%";$("stylo").style.left=p+"%"};
 const travail=actif=>{$("go").disabled=actif;$("vu").classList.toggle("actif",actif)};
-const post=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+const post=(u,b)=>fetch(API_BASE+u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
 const fin=m=>{travail(false);if(m)$("msg").textContent=m};
 $("go").onclick=async()=>{
   travail(true);niveau(0);$("msg").textContent="Analyse du lien…";
@@ -79,15 +83,15 @@ $("go").onclick=async()=>{
     const r=await res.json().catch(()=>({erreur:"Erreur serveur ("+res.status+")."}));
     if(r.erreur)return fin(r.erreur);
     suivre(r.id);
-  }catch{fin("Le serveur ne répond pas. Relance lancer.bat.")}
+  }catch{fin("Le serveur ne répond pas.")}
 };
 async function suivre(id){
   try{
-    const t=await (await fetch("/etat/"+id)).json();
+    const t=await (await fetch(API_BASE+"/etat/"+id)).json();
     if(t.etat==="erreur")return fin("Échec : "+t.erreur);
     if(t.etat==="fini"){
       niveau(100);fin();
-      const a=document.createElement("a");a.href="/fichier/"+encodeURIComponent(t.fichier);a.textContent=t.fichier;
+      const a=document.createElement("a");a.href=API_BASE+"/fichier/"+encodeURIComponent(t.fichier);a.textContent=t.fichier;
       $("msg").replaceChildren("Terminé : ",a);return;
     }
     niveau(t.pct);$("msg").textContent=t.etat==="conversion"?"Conversion…":"Téléchargement : "+t.pct+" %";
