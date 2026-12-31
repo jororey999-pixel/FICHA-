@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ficha
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: AUTO_CLEANUP
+        value: "1"
+      - key: ALLOW_CORS
+        value: "1"
+      - key: MAX_FILESIZE
+        value: "200MB"
+      - key: DOWNLOAD_DIR
+        value: "/tmp/ficha_downloads"
