@@ -112,6 +112,40 @@ def accueil():
 def health():
     return jsonify(ok=True)
 
+@app.route("/apercu", methods=["POST", "OPTIONS"])
+def apercu():
+    if request.method == "OPTIONS":
+        return ("", 204)
+    if not request.is_json:
+        return jsonify(erreur="Requête JSON obligatoire."), 415
+    d = request.get_json(silent=True)
+    if not isinstance(d, dict):
+        return jsonify(erreur="Requête invalide."), 400
+    url = (d.get("url") or "").strip()
+    if not lien_valide(url):
+        return jsonify(erreur="Lien non pris en charge."), 400
+    opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+        "skip_download": True,
+        "socket_timeout": 15,
+    }
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(url, download=False)
+        image = info.get("thumbnail") or ""
+        if urlparse(image).scheme not in ("http", "https"):
+            image = ""
+        return jsonify(
+            titre=info.get("title") or "",
+            auteur=info.get("uploader") or info.get("channel") or "",
+            duree=info.get("duration") or 0,
+            image=image,
+        )
+    except Exception as e:
+        return jsonify(erreur=re.sub(r"\x1b\[[0-9;]*m", "", str(e))[:200]), 400
+
 @app.route("/lancer", methods=["POST", "OPTIONS"])
 def lancer():
     if request.method == "OPTIONS":
