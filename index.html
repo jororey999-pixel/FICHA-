@@ -3,11 +3,12 @@
 <title>FICHA</title>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--papier:#eeede9;--mine:#33343a;--verre:rgba(255,255,255,.5);--trame:rgba(50,52,60,.3);--c:#3f78c9}
-@media(prefers-color-scheme:dark){:root{--papier:#1d1f24;--mine:#e4e3de;--verre:rgba(255,255,255,.07);--trame:rgba(230,230,225,.25);--c:#79a9ee}}
+:root{color-scheme:light dark;--papier:light-dark(#eeede9,#1d1f24);--mine:light-dark(#33343a,#e4e3de);--verre:light-dark(#ffffff80,#ffffff12);--trame:light-dark(#32343c4d,#e6e6e140);--c:light-dark(#3f78c9,#79a9ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{background:var(--papier)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 14px;color:var(--mine);font:16px/1.45 -apple-system,"Segoe UI",system-ui,sans-serif;
-background:radial-gradient(circle at 18% 22%,#7fb0ee55,transparent 40%),radial-gradient(circle at 82% 78%,#e8a5c055,transparent 42%),repeating-linear-gradient(0deg,transparent 0 31px,#8881 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#8881 31px 32px),var(--papier)}
+background:repeating-linear-gradient(0deg,transparent 0 31px,#8881 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#8881 31px 32px)}
 h1,h2,.main,#msg{font-family:"Patrick Hand","Segoe Print",cursive}
 .croquis{border:1px solid var(--trame);border-radius:14px;position:relative}
 .verre{background:var(--verre);backdrop-filter:blur(18px) saturate(160%);border-radius:16px;box-shadow:0 18px 40px #0003}
@@ -41,7 +42,36 @@ background:repeating-linear-gradient(62deg,var(--c) 0 3px,color-mix(in srgb,var(
 @keyframes colorie{from{transform:translate(-12px,-7px) rotate(-9deg)}to{transform:translate(2px,9px) rotate(7deg)}}
 @media(max-width:560px){main{grid-template-columns:1fr}nav{display:flex;gap:8px;padding:10px;border-right:0;border-bottom:1.5px solid var(--trame)}#dock{gap:4px;padding:8px}#dock button{width:52px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tache{position:fixed;z-index:-1;width:55vmax;height:55vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--t),transparent 68%);animation:flotte 18s ease-in-out infinite alternate}
+@keyframes flotte{to{transform:translate(28vw,18vh) scale(1.25)}}
+#theme{position:fixed;top:14px;right:14px;width:46px;height:46px;border-radius:50%;font-size:1.3rem}
+#dock{align-items:flex-end;height:94px}
+#dock button{--s:1;width:calc(58px*var(--s));height:calc(60px*var(--s));padding:0;line-height:1.1;transition:width .12s,height .12s}
+#dock button:hover{transform:none}#dock button[aria-pressed=true]{transform:none}
+#dock span{display:block;font-size:calc(1.4rem*var(--s))}
+.fiche{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding:10px;transform:rotate(-1deg);animation:pose .5s both}
+.fiche[hidden]{display:none}
+.fiche::before{content:"";position:absolute;top:-9px;left:40%;width:70px;height:18px;background:#e8d58a99;transform:rotate(3deg)}
+.fiche img,.vol img{width:120px;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.fiche div{min-width:0;overflow-wrap:anywhere}.fiche small,.vol small{display:block;opacity:.7}
+#coche{display:block;width:54px;height:54px;margin:0 auto 6px;fill:none;stroke:#2fa866;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#coche path{stroke-dasharray:160;animation:trace .8s ease both}#coche[hidden]{display:none}
+@keyframes trace{from{stroke-dashoffset:160}}
+.confetti{position:fixed;width:8px;height:13px;pointer-events:none}
+@media(max-width:560px){#dock button{width:calc(52px*var(--s))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:var(--papier);transition:opacity .4s;cursor:pointer}
+#intro svg{width:min(80vw,460px);font:110px "Patrick Hand","Segoe Print",cursive}
+#intro text{fill:transparent;stroke:var(--mine);stroke-width:2;stroke-dasharray:600;stroke-dashoffset:600;animation:ecrit 1.4s .1s ease forwards}
+@keyframes ecrit{80%{fill:transparent}to{stroke-dashoffset:0;fill:var(--mine)}}
+#son{position:fixed;top:14px;right:68px;width:46px;height:46px;border-radius:50%;font-size:1.2rem}
+.vol{position:fixed;z-index:5;margin:0;pointer-events:none;overflow:hidden}
 </style>
+<div class="tache" style="--t:#7fb0ee77;top:-20vmax;left:-15vmax"></div>
+<div class="tache" style="--t:#e8a5c066;bottom:-25vmax;right:-10vmax;animation-duration:23s;animation-direction:alternate-reverse"></div>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 320 140"><text x="160" y="108" text-anchor="middle">FICHA</text></svg></div>
+<button id="son" class="verre croquis" aria-label="Son">🔊</button>
+<button id="theme" class="verre croquis" aria-label="Changer de thème">🌓</button>
 <main class="verre croquis">
 <nav>
 <span aria-current="page">⬇️ Télécharger</span>
@@ -51,14 +81,16 @@ background:repeating-linear-gradient(62deg,var(--c) 0 3px,color-mix(in srgb,var(
 <h1>FICHA</h1>
 <p>Vidéos YouTube et TikTok sans filigrane, en vidéo ou en audio.</p>
 <div class="champ croquis"><input id="url" type="url" placeholder="🔒 Colle le lien ici" aria-label="Lien de la vidéo"></div>
+<div id="carte" class="fiche verre croquis" hidden><img alt="" referrerpolicy="no-referrer"><div><b></b><small></small></div></div>
 <div class="champ croquis"><select id="q" aria-label="Qualité vidéo"><option value="1080">Vidéo en 1080p</option><option value="720">Vidéo en 720p</option><option value="max">Vidéo en qualité maximale</option></select></div>
 <div class="croquis"><button id="go" class="main">Télécharger</button></div>
 <div id="vu" class="croquis" aria-hidden="true"><div id="coul"></div><span id="stylo">✏️</span></div>
+<svg id="coche" viewBox="0 0 54 54" aria-hidden="true" hidden><path d="M27 4a23 23 0 1 0 .1 0M16 28l8 8 15-17"/></svg>
 <p id="msg" role="status">Prêt.</p>
 </section>
 </main>
 <div id="dock" class="verre croquis" role="group" aria-label="Format">
-<button data-f="video" aria-pressed="true">MP4</button><button data-f="wav" aria-pressed="false">WAV</button><button data-f="flac" aria-pressed="false">FLAC</button><button data-f="mp3" aria-pressed="false">MP3</button><button data-f="m4a" aria-pressed="false">M4A</button>
+<button data-f="video" aria-pressed="true"><span>🎬</span>MP4</button><button data-f="wav" aria-pressed="false"><span>🌊</span>WAV</button><button data-f="flac" aria-pressed="false"><span>💎</span>FLAC</button><button data-f="mp3" aria-pressed="false"><span>🎧</span>MP3</button><button data-f="m4a" aria-pressed="false"><span>🎵</span>M4A</button>
 </div>
 <script>
 const $=id=>document.getElementById(id);
@@ -73,24 +105,24 @@ const API_BASE=(window.FICHA_API||"").replace(/\/$/,"");
 const local=["localhost","127.0.0.1"].includes(location.hostname);
 if(!local)$("dos").hidden=true;
 const niveau=p=>{$("coul").style.width=p+"%";$("stylo").style.left=p+"%"};
-const travail=actif=>{$("go").disabled=actif;$("vu").classList.toggle("actif",actif)};
+const travail=actif=>{frotter(actif);if(actif)$("coche").setAttribute("hidden","");$("go").disabled=actif;$("vu").classList.toggle("actif",actif)};
 const post=(u,b)=>fetch(API_BASE+u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
 const fin=m=>{travail(false);if(m)$("msg").textContent=m};
 $("go").onclick=async()=>{
-  travail(true);niveau(0);$("msg").textContent="Analyse du lien…";
+  reveiller();aspirer();travail(true);niveau(0);$("msg").textContent="Analyse du lien…";
   try{
     const res=await post("/lancer",{url:$("url").value,format,qualite:$("q").value});
     const r=await res.json().catch(()=>({erreur:"Erreur serveur ("+res.status+")."}));
     if(r.erreur)return fin(r.erreur);
     suivre(r.id);
-  }catch{fin("Le serveur ne répond pas.")}
+  }catch{fin(local?"Le serveur ne répond pas. Relance lancer.bat.":"Le serveur ne répond pas.")}
 };
 async function suivre(id){
   try{
     const t=await (await fetch(API_BASE+"/etat/"+id)).json();
     if(t.etat==="erreur")return fin("Échec : "+t.erreur);
     if(t.etat==="fini"){
-      niveau(100);fin();
+      niveau(100);fin();fete();
       const a=document.createElement("a");a.href=API_BASE+"/fichier/"+encodeURIComponent(t.fichier);a.textContent=t.fichier;
       $("msg").replaceChildren("Terminé : ",a);return;
     }
@@ -99,4 +131,98 @@ async function suivre(id){
   }catch{fin("Connexion perdue avec le serveur.")}
 }
 $("dos").onclick=()=>post("/ouvrir",{}).catch(()=>{});
+
+function fete(){
+  ding();
+  $("coche").removeAttribute("hidden");
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const o=$("coche").getBoundingClientRect();
+  for(let i=0;i<50;i++){
+    const c=document.createElement("i");c.className="confetti";
+    c.style.cssText=`left:${o.left+27}px;top:${o.top+27}px;background:hsl(${Math.random()*360} 80% 62%)`;
+    document.body.append(c);
+    const x=(Math.random()-.5)*420,y=-60-Math.random()*200;
+    c.animate([{transform:"none"},{transform:`translate(${x*.7}px,${y}px) rotate(300deg)`,offset:.4},{transform:`translate(${x}px,${y+380}px) rotate(900deg)`,opacity:0}],{duration:1300+Math.random()*700,easing:"ease-out"}).onfinish=()=>c.remove();
+  }
+}
+// Dock magnétique
+$("dock").onpointermove=e=>{
+  if(e.pointerType!=="mouse")return;
+  choix.forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-r.left-r.width/2);b.style.setProperty("--s",1+.4*Math.max(0,1-d/140))});
+};
+$("dock").onpointerleave=()=>choix.forEach(b=>b.style.removeProperty("--s"));
+// Thème clair / sombre, mémorisé
+const racine=document.documentElement;
+try{const t=localStorage.getItem("theme");if(t)racine.dataset.theme=t}catch{}
+$("theme").onclick=()=>{
+  const sombre=racine.dataset.theme?racine.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  const changer=()=>{racine.dataset.theme=sombre?"light":"dark";try{localStorage.setItem("theme",racine.dataset.theme)}catch{}};
+  document.startViewTransition?document.startViewTransition(changer):changer();
+};
+// Aperçu de la vidéo
+let attente,numero=0;
+$("url").oninput=()=>{
+  clearTimeout(attente);const n=++numero,url=$("url").value.trim();
+  $("carte").hidden=true;
+  if(!/^https?:\/\/\S+/.test(url))return;
+  attente=setTimeout(async()=>{
+    try{
+      const v=await (await post("/apercu",{url})).json();
+      if(n!==numero||v.erreur)return;
+      const img=$("carte").querySelector("img");
+      img.hidden=!v.image;img.onerror=()=>img.hidden=true;if(v.image)img.src=v.image;
+      $("carte").querySelector("b").textContent=v.titre||"Vidéo";
+      const d=Math.round(v.duree||0);
+      $("carte").querySelector("small").textContent=[v.auteur,d&&Math.floor(d/60)+":"+String(d%60).padStart(2,"0")].filter(Boolean).join(" · ");
+      $("carte").hidden=false;
+    }catch{}
+  },600);
+};
+
+// Écran d'ouverture (un clic le passe)
+const passer=()=>{const i=$("intro");if(!i)return;i.style.opacity=0;i.style.pointerEvents="none";setTimeout(()=>i.remove(),400)};
+$("intro").onclick=passer;
+setTimeout(passer,matchMedia("(prefers-reduced-motion:reduce)").matches?0:1900);
+// Sons fabriqués par le navigateur : aucun fichier à ajouter
+let audio,bruit,muet=false;
+try{muet=localStorage.getItem("muet")==="1"}catch{}
+const icone=()=>$("son").textContent=muet?"🔇":"🔊";icone();
+function reveiller(){try{audio=audio||new AudioContext();audio.resume()}catch{}}
+function frotter(actif){
+  if(bruit){bruit.forEach(n=>{try{n.stop()}catch{}});bruit=null}
+  if(!actif||muet||!audio)return;
+  const tampon=audio.createBuffer(1,audio.sampleRate,audio.sampleRate),d=tampon.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const src=audio.createBufferSource(),filtre=audio.createBiquadFilter(),vol=audio.createGain(),lfo=audio.createOscillator(),amp=audio.createGain();
+  src.buffer=tampon;src.loop=true;filtre.type="bandpass";filtre.frequency.value=2600;
+  vol.gain.value=.018;lfo.frequency.value=3.6;amp.gain.value=.016;
+  lfo.connect(amp).connect(vol.gain);src.connect(filtre).connect(vol).connect(audio.destination);
+  src.start();lfo.start();bruit=[src,lfo];
+}
+function ding(){
+  if(muet||!audio)return;
+  [880,1318].forEach((f,i)=>{
+    const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.12;
+    o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.7);
+  });
+}
+$("son").onclick=()=>{
+  muet=!muet;icone();try{localStorage.setItem("muet",muet?"1":"0")}catch{}
+  reveiller();frotter($("vu").classList.contains("actif"));
+};
+// La fiche (ou le champ du lien) plonge dans la barre
+function aspirer(){
+  if(!$("url").value.trim()||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const src=$("carte").hidden?$("url").parentElement:$("carte");
+  const a=src.getBoundingClientRect(),b=$("vu").getBoundingClientRect(),c=src.cloneNode(true);
+  c.removeAttribute("id");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  const champ=c.querySelector("input");if(champ)champ.value=$("url").value;
+  c.classList.add("vol");
+  Object.assign(c.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px",animation:"none"});
+  document.body.append(c);
+  c.animate([{transform:"none"},{transform:"translateY(-14px) rotate(-4deg) scale(1.04)",offset:.25},
+    {transform:`translate(${b.left-a.left-a.width/2+12}px,${b.top+b.height/2-a.top-a.height/2}px) rotate(14deg) scale(.04)`,opacity:.3}],
+    {duration:750,easing:"cubic-bezier(.6,0,.8,.4)"}).onfinish=()=>c.remove();
+}
 </script>
